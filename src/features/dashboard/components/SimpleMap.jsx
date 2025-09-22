@@ -385,6 +385,18 @@ const MapController = ({ center, zoom, bounds }) => {
   const map = useMap();
   
   useEffect(() => {
+    // Force map invalidation after a short delay to ensure proper rendering
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+    
+    // Also invalidate on window resize
+    const handleResize = () => {
+      map.invalidateSize();
+    };
+    
+    window.addEventListener('resize', handleResize);
+    
     if (bounds && Array.isArray(bounds) && bounds.length === 2) {
       // If bounds are provided, fit the map to show the entire area
       console.log('MapController - Fitting bounds:', bounds);
@@ -394,6 +406,11 @@ const MapController = ({ center, zoom, bounds }) => {
       console.log('MapController - Setting view to:', center, 'zoom:', zoom);
       map.setView(center, zoom);
     }
+    
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [center, zoom, bounds, map]);
   
   return null;
@@ -704,11 +721,19 @@ const SimpleMap = ({ user, dashboardData, onIssueStatusUpdate }) => {
         </button>
       </div>
       
-      <div style={{ width: '100%', height: '400px', borderRadius: '12px', overflow: 'hidden' }}>
+      <div style={{ 
+        width: '100%', 
+        height: '70vh', 
+        minHeight: '500px',
+        borderRadius: '12px', 
+        overflow: 'hidden',
+        position: 'relative',
+        zIndex: 1
+      }}>
         <MapContainer
           center={finalMapCenter}
           zoom={cityViewSettings.zoom}
-          style={{ height: '100%', width: '100%' }}
+          style={{ height: '100%', width: '100%', borderRadius: '12px' }}
           key={`${finalMapCenter[0]}-${finalMapCenter[1]}-${cityViewSettings.zoom}`}
         >
           <TileLayer

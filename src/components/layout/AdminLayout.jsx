@@ -318,8 +318,7 @@ const AdminLayout = ({ children }) => {
               borderRadius: '16px', 
               padding: '2rem', 
               boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
-              maxWidth: '1200px',
-              margin: '0 auto'
+              margin: '2rem 0'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                 <h2 style={{ 
